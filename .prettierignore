@@ -1,0 +1,7 @@
+# Copied byte for byte from informed-news
+COPYRIGHT.md
+
+# Generated
+package-lock.json
+dist/
+.astro/

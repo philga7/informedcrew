@@ -1,0 +1,4 @@
+{
+  "name": "informedcrew",
+  "install": "npm ci && git config --local commit.template .gitmessage"
+}

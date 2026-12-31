@@ -1,0 +1,27 @@
+# Opens pull requests for newer dependencies each weekend. Phil merges them like any other.
+# The CREW-1 scope is what the PR title check needs, and chore cuts no release.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: saturday
+      time: '09:00'
+      timezone: America/New_York
+    commit-message:
+      prefix: chore(CREW-1)
+    groups:
+      npm:
+        patterns: ['*']
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: saturday
+      time: '09:00'
+      timezone: America/New_York
+    commit-message:
+      prefix: chore(CREW-1)

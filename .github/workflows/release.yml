@@ -1,0 +1,51 @@
+name: Release
+
+# Runs after CI passes for a push to main, on the exact commit CI tested. It cuts the tag and
+# the GitHub Release and stops: it commits nothing to main and deploys nothing. If main has
+# moved on, semantic-release publishes nothing, and the next green run releases what is waiting.
+# Only one run waits at a time: if a waiting Release run is cancelled by a newer one and no
+# release appears, re-run the one for the latest commit on main.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+# One release at a time, never cancelled, so a tag push is never cut off.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Semantic Release
+    runs-on: ubuntu-latest
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main'
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout the commit CI tested
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install from the lockfile
+        run: npm ci
+
+      - name: Release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run release
