@@ -1,0 +1,9 @@
+{
+  "name": "no-npm-publish",
+  "private": true,
+  "license": "UNLICENSED",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Stands in for @semantic-release/npm, which semantic-release installs but this repo never uses",
+  "exports": "./index.js"
+}

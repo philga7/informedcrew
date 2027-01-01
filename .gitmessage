@@ -1,0 +1,32 @@
+# <type>(CREW-<n>): <subject>
+#
+# <body>
+#
+# <footer>
+
+# The scope is required: one or more CREW ticket keys, comma-separated, and nothing else.
+#   chore(CREW-1): scaffold repo
+#   fix(CREW-1, CREW-2): fix build
+
+# Type must be one of the following:
+#   feat:     A new feature (MINOR release)
+#   fix:      A bug fix (PATCH release)
+#   perf:     A performance improvement (PATCH release)
+#   revert:   Reverts a previous commit (PATCH release)
+#   refactor: Neither fixes a bug nor adds a feature
+#   docs:     Documentation only
+#   style:    Formatting only
+#   test:     Adds or corrects tests
+#   build:    Build system or dependencies
+#   ci:       CI configuration and scripts
+#   chore:    Anything else that changes no site behavior
+# Add ! after the scope for a breaking change (MAJOR release).
+
+# Subject: imperative ("change", not "changed"), lower case first letter,
+# no period at the end, no ticket keys, 72 characters at most.
+
+# Body (optional): what and why, not how. Wrap at 72 characters.
+
+# Footer (optional):
+#   BREAKING CHANGE: description
+#   Co-authored-by: Name <email>

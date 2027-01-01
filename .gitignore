@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+.dev.vars*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ecdsa*
+id_ed25519*
+
+# Logs and local tool state
+*.log
+.DS_Store
+.idea/
+.vscode/
+.wrangler/
+.superpowers/
+.claude/settings.local.json

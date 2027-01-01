@@ -1,0 +1,43 @@
+{
+  "name": "informedcrew",
+  "private": true,
+  "license": "UNLICENSED",
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=26.13"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "lint": "eslint . --max-warnings 0 && prettier --check .",
+    "format": "prettier --write .",
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "build": "astro build && npm run check:dist",
+    "check:dist": "node scripts/check-dist.mjs",
+    "preview": "astro preview",
+    "release": "semantic-release"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@semantic-release/commit-analyzer": "14.0.0",
+    "@semantic-release/github": "13.0.2",
+    "@semantic-release/npm": "file:tools/no-npm-publish",
+    "@semantic-release/release-notes-generator": "15.0.1",
+    "astro": "7.5.8",
+    "conventional-changelog-conventionalcommits": "10.4.3",
+    "eslint": "10.17.0",
+    "eslint-plugin-astro": "3.2.3",
+    "globals": "17.15.1",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
+    "semantic-release": "26.0.3",
+    "yaml": "2.9.1"
+  },
+  "overrides": {
+    "@semantic-release/npm": "$@semantic-release/npm",
+    "svgo": {
+      "css-select": "7.0.0",
+      "css-what": "8.1.0"
+    }
+  }
+}
