@@ -1,7 +1,7 @@
 ---
 import '../../design/ledger/tokens.css';
+import '../../design/site/tokens.css';
 import sans from '../../design/ledger/Geist-Variable.woff2?url';
-import mono from '../../design/ledger/GeistMono-Variable.woff2?url';
 
 const { title, description } = Astro.props;
 ---
@@ -14,7 +14,6 @@ const { title, description } = Astro.props;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={mono} as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <slot />

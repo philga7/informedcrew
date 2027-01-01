@@ -441,7 +441,7 @@ describe('Ledger change check', () => {
 describe('this repo', () => {
   it('states the Ledger ownership rule for agents and the ship loop', () => {
     const rule =
-      'informed-news owns the Ledger. Never edit philga7/informed-news; propose Ledger changes to its owner through Phil. A refresh is a normal ticket and PR. A PR that changes `design/ledger/` without a matching `SOURCE.json` update from a newer informed-news commit is BLOCKED until Phil decides. Every UI change follows `design/ledger/tokens.css`, `design/ledger/LEDGER.md` and `design/ledger/SOURCE.json`, and includes a side-by-side check against news.informedcrew.com at 390 and 1280 px wide.';
+      "informed-news owns the Ledger. Never edit philga7/informed-news; propose Ledger changes to its owner through Phil. A refresh is a normal ticket and PR. A PR that changes `design/ledger/` without a matching `SOURCE.json` update from a newer informed-news commit is BLOCKED until Phil decides. Every UI change follows `design/ledger/tokens.css`, `design/ledger/LEDGER.md` and `design/ledger/SOURCE.json`, plus this site's own `design/site/tokens.css` and `design/site/SITE.md`, and includes a side-by-side check against news.informedcrew.com at 390 and 1280 px wide.";
     for (const path of ['AGENTS.md', 'CLAUDE.md', '.cursor/skills/crew-ship-loop/SKILL.md']) {
       assert.ok(readFileSync(join(root, path), 'utf8').includes(rule), path);
     }

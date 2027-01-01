@@ -1,60 +1,378 @@
 ---
 import Base from '../layouts/Base.astro';
+import Dots from '../components/Dots.astro';
+import { rollout } from '../components/dots.mjs';
+import KaiomenName from '../components/KaiomenName.astro';
+
+const news = 'https://news.informedcrew.com';
 ---
 
 <Base title="Informed Crew" description="The home of Informed News and Kaiomen.">
+  <header class="gutter">
+    <a class="brand" href="/">
+      Informed Crew
+    </a>
+    <nav aria-label="On this page">
+      <a href="#kaiomen">Kaiomen</a>
+      <a href="#news">Informed News</a>
+      <a href="#philip">Philip Clapper</a>
+    </nav>
+    <a class="sign-in" href={news}>
+      Sign in to News
+    </a>
+  </header>
+
   <main>
-    <h1>Informed Crew</h1>
-    <ul>
-      <li>
-        <a href="https://news.informedcrew.com">Informed News</a>
-      </li>
-      <li>
-        <a href="https://kaiomen.informedcrew.com">Kaiomen</a>
-      </li>
-    </ul>
+    <div class="hero-dots">
+      <Dots
+        tone="rollout"
+        label="A rollout drawn as dots: a few green at the left, one bug caught in red, all green at the right"
+        columns={48}
+        rows={16}
+        spacing={30}
+        share={rollout}
+        bug={[18, 5]}
+      />
+    </div>
+
+    <section class="intro gutter">
+      <h1>Before anything ships, I make sure it's a go.</h1>
+      <div class="intro-row">
+        <p>
+          I'm Philip Clapper. Informed Crew is what I build with a crew of AI agents, tested and
+          rolled out one step at a time.
+        </p>
+        <a class="button rollout" href="#kaiomen">
+          See what's rolling out
+        </a>
+      </div>
+    </section>
+
+    <section class="product kaiomen" id="kaiomen" aria-labelledby="kaiomen-name">
+      <div class="product-dots">
+        <Dots
+          tone="kaiomen"
+          label="A few dots lit: Kaiomen is not open to everyone yet"
+          columns={20}
+          rows={17}
+          spacing={36}
+          share={0.03}
+        />
+      </div>
+      <div class="product-text gutter">
+        <h2 id="kaiomen-name">
+          <KaiomenName />
+        </h2>
+        <p class="about">
+          The Bible as one story. Fifty stories carry the big picture, a chapter a day builds the
+          habit, and one day a week is for rest.
+        </p>
+        <p class="status">Just starting: not open to everyone yet</p>
+      </div>
+    </section>
+
+    <section class="product news" id="news" aria-labelledby="news-name">
+      <div class="product-dots">
+        <Dots
+          tone="news"
+          label="Some dots lit: Informed News is invite only"
+          columns={20}
+          rows={17}
+          spacing={36}
+          share={0.3}
+        />
+      </div>
+      <div class="product-text gutter">
+        <h2 id="news-name">Informed News</h2>
+        <p class="about">
+          Follow a few stories. See what changed since you last looked. Every entry says what it
+          rests on, and sources are one tap away.
+        </p>
+        <a class="button accent" href={news}>
+          Open Informed News
+        </a>
+        <p class="status">Partway out: invite only, early test</p>
+      </div>
+    </section>
+
+    <section class="profile gutter" id="philip" aria-labelledby="philip-name">
+      <h2 id="philip-name">Philip Clapper, in full production</h2>
+      <ul>
+        <li>
+          <strong>2,000+</strong> production deployments, from build reception to live
+        </li>
+        <li>
+          <strong>15 days</strong> to stand up an entire iOS + Android release process
+        </li>
+        <li>
+          <strong>20 years</strong> of test automation and release management
+        </li>
+      </ul>
+      <div class="profile-links">
+        <a class="button dark" href="https://claude.ai/artifact/19TJdjnpNptyFUoPjvycNb">
+          Read the full changelog
+        </a>
+        <a class="button" href="https://github.com/philga7">
+          GitHub
+        </a>
+        <a class="button" href="https://www.linkedin.com/in/qareleasemanager/">
+          LinkedIn
+        </a>
+      </div>
+    </section>
   </main>
+
+  <footer class="gutter">
+    <span>Informed Crew is a Sandiebeach LLC site</span>
+    <span>No trackers, no cookies</span>
+  </footer>
 </Base>
 
 <style>
-  main {
-    box-sizing: border-box;
-    max-width: var(--size-page);
-    margin: 0 auto;
-    padding: var(--space-page);
+  .gutter {
+    padding-inline: clamp(20px, 4vw, 60px);
+  }
+
+  h1,
+  h2,
+  p {
+    margin: 0;
+  }
+
+  h1 {
+    font-size: clamp(48px, 9.1vw, 132px);
+    line-height: 0.94;
+    letter-spacing: -0.05em;
+  }
+
+  h2 {
+    font-size: clamp(44px, 6.4vw, 92px);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  header {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-section);
+    align-items: center;
+    gap: 28px;
+    min-height: 72px;
+    font-size: 16px;
+  }
+
+  header a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--size-tap);
+  }
+
+  .brand {
+    margin-right: auto;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  nav {
+    display: flex;
+    gap: 28px;
+  }
+
+  nav a:not(:hover) {
+    color: var(--color-text-secondary);
+  }
+
+  .button {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 24px;
+    border: var(--border-line) currentColor;
+    border-radius: var(--radius-control);
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .button,
+  .button:hover {
+    color: var(--color-bg);
+  }
+
+  .button.rollout {
+    background: var(--color-rollout);
+    border-color: var(--color-rollout);
+  }
+
+  .button.accent {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  .button.dark,
+  .button.dark:hover {
+    background: var(--color-bg);
+    border-color: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  .hero-dots {
+    height: 480px;
+  }
+
+  .intro {
+    padding-block: clamp(36px, 5vw, 72px) clamp(64px, 9vw, 132px);
+  }
+
+  .intro-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 28px 56px;
+    margin-top: clamp(28px, 4vw, 52px);
+  }
+
+  .intro p {
+    max-width: 31em;
+    color: var(--color-text-secondary);
+    font-size: clamp(19px, 1.8vw, 24px);
+    line-height: 1.42;
+  }
+
+  .product {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+
+  .product-dots {
+    height: 600px;
+  }
+
+  .product-text {
+    padding-block: 72px;
+  }
+
+  .about {
+    max-width: 25em;
+    margin: 22px 0 30px;
+    color: var(--color-text-secondary);
+    font-size: clamp(19px, 1.7vw, 23px);
+    line-height: 1.45;
+  }
+
+  .status {
+    margin-top: 18px;
+    color: var(--color-inset-text);
+    font-size: 16px;
+  }
+
+  .kaiomen {
+    background: var(--color-kaiomen-bg);
+  }
+
+  .kaiomen h2 {
+    color: var(--color-kaiomen);
+  }
+
+  .kaiomen .about {
+    color: var(--color-kaiomen-text);
+  }
+
+  .kaiomen .status {
+    color: var(--color-kaiomen-muted);
+  }
+
+  .profile {
+    padding-block: clamp(56px, 8vw, 112px) clamp(48px, 6vw, 88px);
+    background: var(--color-rollout);
+    color: var(--color-bg);
+  }
+
+  .profile h2 {
+    max-width: 11em;
+  }
+
+  .profile a:focus-visible {
+    outline-color: var(--color-bg);
   }
 
   ul {
-    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 4vw, 64px);
+    margin: clamp(44px, 6vw, 88px) 0;
     padding: 0;
     list-style: none;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-    gap: var(--space-panel-gap);
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.4;
   }
 
-  li {
-    background: var(--color-panel);
-    border: var(--border-line) var(--color-rule);
-    border-radius: var(--radius-panel);
+  strong {
+    display: block;
+    margin-bottom: 18px;
+    font-size: clamp(56px, 7.4vw, 108px);
+    font-weight: 600;
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+    white-space: nowrap;
   }
 
-  a {
+  .profile-links {
     display: flex;
-    align-items: center;
-    min-height: var(--size-tap);
-    padding: var(--space-panel);
-    font-family: var(--font-mono);
-    font-size: var(--text-control);
+    flex-wrap: wrap;
+    gap: 12px;
   }
 
-  @media (max-width: 39.99rem) {
-    main {
-      padding: var(--space-page-narrow);
-      gap: var(--space-section-narrow);
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 32px;
+    padding-block: 28px 36px;
+    color: var(--color-muted);
+    font-size: 15px;
+  }
+
+  @media (max-width: 800px) {
+    nav {
+      display: none;
+    }
+
+    .hero-dots {
+      height: 240px;
+    }
+
+    .product,
+    ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .product-dots {
+      height: 220px;
+    }
+
+    .product-text {
+      padding-block: 36px 56px;
+    }
+
+    ul {
+      gap: 44px;
+    }
+
+    strong {
+      font-size: 64px;
+    }
+
+    .button {
+      width: 100%;
     }
   }
 </style>

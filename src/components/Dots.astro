@@ -1,0 +1,55 @@
+---
+import { dotField } from './dots.mjs';
+
+// `tone` picks the colors: rollout, kaiomen or news. `label` describes the field in words.
+// The field fills its parent, which sets the height.
+const { tone, label, ...field } = Astro.props;
+const { width, height, dotSize, lit, unlit, bug } = dotField(field);
+---
+
+<svg
+  class={tone}
+  viewBox={`0 0 ${width} ${height}`}
+  preserveAspectRatio="xMidYMid slice"
+  stroke-width={dotSize}
+  role="img"
+  aria-label={label}
+>
+  <path class="unlit" d={unlit}></path>
+  <path class="lit" d={lit}></path>
+  {bug && <circle class="bug" cx={bug.cx} cy={bug.cy} r={bug.r} />}
+</svg>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke-linecap: round;
+  }
+
+  .unlit {
+    stroke: var(--color-rule);
+  }
+
+  .rollout .lit {
+    stroke: var(--color-rollout);
+  }
+
+  .news .lit {
+    stroke: var(--color-accent);
+  }
+
+  .kaiomen .lit {
+    stroke: var(--color-kaiomen);
+  }
+
+  .kaiomen .unlit {
+    stroke: var(--color-kaiomen-dot);
+  }
+
+  .bug {
+    fill: var(--color-bug);
+  }
+</style>

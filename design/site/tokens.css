@@ -1,0 +1,11 @@
+/* informedcrew's own colors, used beside the Ledger. SITE.md explains each one. This file may
+   define new colors only: no fonts, no corners, and nothing the Ledger already defines. */
+:root {
+  --color-rollout: #4cc38a;
+  --color-bug: #f2705c;
+  --color-kaiomen: #d4956a;
+  --color-kaiomen-bg: #171614;
+  --color-kaiomen-dot: #2b2824;
+  --color-kaiomen-text: #cfc9bf;
+  --color-kaiomen-muted: #a39e96;
+}

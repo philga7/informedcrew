@@ -1,5 +1,6 @@
-// Finds colors, fonts and radii that are not Ledger tokens. Every function returns a list of
-// problems, each naming the offending value. design/ledger/LEDGER.md states the rules.
+// Finds colors, fonts and radii that are not design tokens: the Ledger's, or this site's own
+// colors. Every function returns a list of problems, each naming the offending value.
+// design/ledger/LEDGER.md and design/site/SITE.md state the rules.
 import { parse as parseAstro } from '@astrojs/compiler-rs';
 import * as csstree from 'css-tree';
 import { parse as parseHtml, parseFragment } from 'parse5';
@@ -68,6 +69,41 @@ export function readTokens(text) {
   return { tokens, families };
 }
 
+const HEX_COLOR = /^#([0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
+
+/**
+ * This site's own tokens, read from design/site/tokens.css, and what is wrong with them. The
+ * file may hold only `:root` rules that define new `--color-*` tokens as hex colors.
+ */
+export function readSiteTokens(text, ledger) {
+  const problems = [];
+  const tokens = new Map();
+  const sheet = parseCss(text, 'stylesheet', problems);
+  for (const rule of sheet.children) {
+    if (rule.type === 'Comment') continue;
+    if (rule.type !== 'Rule' || show(rule.prelude) !== ':root') {
+      problems.push(`${show(rule).slice(0, 60)} is not allowed; define colors in :root only`);
+      continue;
+    }
+    for (const node of rule.block.children) {
+      if (node.type === 'Comment') continue;
+      if (node.type !== 'Declaration') {
+        problems.push(`${show(node).slice(0, 60)} is not allowed; define colors in :root only`);
+        continue;
+      }
+      const { property, value } = node;
+      if (ledger.tokens.has(property)) problems.push(`${property}: redefines a Ledger token`);
+      else if (tokens.has(property)) problems.push(`${property}: is defined twice`);
+      else if (!/^--color-[a-z0-9-]+$/.test(property)) {
+        problems.push(`${property}: is not a --color-* token; this file defines colors only`);
+      } else if (!HEX_COLOR.test(show(value).trim())) {
+        problems.push(`${property}: ${show(value)} is not a hex color`);
+      } else tokens.set(property, canonical(show(value)));
+    }
+  }
+  return { tokens, problems };
+}
+
 /** Literal colors anywhere in a value, and references to tokens that do not exist. */
 function valueProblems(value, { tokens, built, names = false }) {
   const found = [];
@@ -82,7 +118,7 @@ function valueProblems(value, { tokens, built, names = false }) {
     } else if (node.type === 'Identifier' && COLOR_NAMES.has(node.name.toLowerCase())) {
       if (!names) found.push(`${node.name} is a literal color`);
     } else if (isVar(node) && !tokens.has(varName(node))) {
-      found.push(`${varName(node)} is not a Ledger token`);
+      found.push(`${varName(node)} is not a Ledger or site token`);
     } else if (node.type === 'Url' && /^\s*data:/i.test(node.value)) {
       found.push(`${node.value.slice(0, 40)} embeds a data: file, which cannot be checked`);
     }
@@ -129,7 +165,7 @@ function declarationProblems({ property: written, value }, context) {
   if (value.type === 'Raw') return [`${written}: ${value.value.trim()} cannot be read`];
   if (tokens.has(written)) {
     if (built && canonical(show(value)) === tokens.get(written)) return [];
-    found = [`${show(value)} ${built ? 'differs from the Ledger' : 'redefines a Ledger token'}`];
+    found = [`${show(value)} ${built ? 'differs from its token' : 'redefines a token'}`];
   } else {
     found = valueProblems(value, { ...context, names: NAME_PROPERTY.test(property) });
     if (found.length === 0) {
@@ -183,7 +219,7 @@ function importProblem(rule) {
 
 /**
  * Problems in a stylesheet, or in a style attribute when `inline` is set.
- * `context` holds `tokens` and `families` from readTokens. For built output it also has
+ * `context` holds `tokens` and `families` from readTokens, with any site tokens added. For built output it also has
  * `built: true`, `checkFont(url)` and `fontsSeen`, a Set that collects the families served.
  */
 export function cssProblems(text, context, inline = false) {
@@ -241,7 +277,7 @@ export function htmlProblems(text, context) {
     for (const { name, value } of node.attrs ?? []) {
       problems.push(...attributeProblems(node.tagName, name, value, context));
     }
-    if (node.tagName === 'font') problems.push('<font> is not allowed; use Ledger tokens');
+    if (node.tagName === 'font') problems.push('<font> is not allowed; use tokens');
     if (node.tagName === 'style') {
       const css = node.childNodes.map((child) => child.value ?? '').join('');
       problems.push(...cssProblems(css, context));
@@ -275,7 +311,7 @@ function elementProblems(element, context) {
       name.type === 'JSXNamespacedName' ? `${name.namespace.name}:${name.name.name}` : name.name;
     const text = staticText(value);
     if (key === 'define:vars' && tag !== 'script') {
-      problems.push('define:vars passes values the check cannot see; use Ledger tokens');
+      problems.push('define:vars passes values the check cannot see; use tokens');
     } else if (tag === 'style' && key === 'set:html') {
       problems.push('<style set:html> is built in code; write the style out');
     } else if (tag === 'style' && key === 'lang' && text !== 'css') {
@@ -286,10 +322,10 @@ function elementProblems(element, context) {
     } else if (text !== undefined) {
       problems.push(...attributeProblems(tag, key, text, context));
     } else if (key === 'style' || key === 'font-family' || COLOR_ATTRIBUTE.test(key)) {
-      problems.push(`${key} is built in code; write it out with Ledger tokens, or use a class`);
+      problems.push(`${key} is built in code; write it out with tokens, or use a class`);
     }
   }
-  if (tag === 'font') problems.push('<font> is not allowed; use Ledger tokens');
+  if (tag === 'font') problems.push('<font> is not allowed; use tokens');
   if (tag === 'style') {
     const css = element.children.map((child) => child.value ?? '').join('');
     problems.push(...cssProblems(css, context));
