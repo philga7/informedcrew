@@ -44,6 +44,19 @@ describe('CI workflow', () => {
     }
   });
 
+  it('checks Ledger changes against the base commit on every run, with no added secret', () => {
+    const { ledger } = workflow('ci').jobs;
+    assert.deepEqual(runs(ledger), ['node scripts/check-ledger-change.mjs']);
+    assert.equal(ledger.if, undefined);
+    const checkout = ledger.steps.find(({ uses }) => uses?.startsWith('actions/checkout@'));
+    assert.equal(checkout.with['fetch-depth'], 2);
+    for (const step of [ledger, ...ledger.steps]) {
+      assert.equal(step['continue-on-error'], undefined);
+      assert.equal(step.if, undefined);
+    }
+    assert.doesNotMatch(read('.github/workflows/ci.yml'), /secrets\./);
+  });
+
   it('exposes one CI check that needs every other job and always reports', () => {
     const { jobs } = workflow('ci');
     const { gate, ...others } = jobs;

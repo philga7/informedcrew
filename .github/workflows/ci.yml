@@ -45,12 +45,34 @@ jobs:
       - name: Build and check the output
         run: npm run build
 
+  # Blocks a change to design/ledger/ that does not come from a newer informed-news commit.
+  # A pull request is checked out as its merge commit, so the first parent is the base branch.
+  ledger:
+    name: Ledger change
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout with the parent commit
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      # The run's own read-only token, only so GitHub does not rate-limit the lookup.
+      - name: Check the Ledger comes from a newer informed-news commit
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/check-ledger-change.mjs
+
   # The one check to require on main. A skipped required check counts as passing, so this
   # job always runs and goes red when the job above failed, was skipped or was cancelled.
   gate:
     name: CI
     runs-on: ubuntu-latest
-    needs: [checks]
+    needs: [checks, ledger]
     if: always()
     steps:
       - name: Every CI job passed

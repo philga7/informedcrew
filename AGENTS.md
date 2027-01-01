@@ -11,7 +11,8 @@ informedcrew.com is the Sandiebeach LLC umbrella site. It links to [Informed New
 - **Pricing and signup:** Pricing shows only what informed-news has decided and needs informed-news sign-off. Until shared auth exists, signup is plain copy linking to news.informedcrew.com, with no data-collecting form.
 - **Third parties:** No third-party scripts, analytics, pixels, cookies, CDN fonts or embeds unless Phil approved that exact item.
 - **Secrets:** No secrets, tokens or personal data in the repo. Secrets live only in GitHub Actions secrets and variables.
-- **Design and boundaries:** Follow `design/ledger/` once CREW-2 adds it. Do not change philga7/informed-news or the other informedcrew sites.
+- **Ledger:** informed-news owns the Ledger. Never edit philga7/informed-news; propose Ledger changes to its owner through Phil. A refresh is a normal ticket and PR. A PR that changes `design/ledger/` without a matching `SOURCE.json` update from a newer informed-news commit is BLOCKED until Phil decides. Every UI change follows `design/ledger/tokens.css`, `design/ledger/LEDGER.md` and `design/ledger/SOURCE.json`, and includes a side-by-side check against news.informedcrew.com at 390 and 1280 px wide.
+- **Boundaries:** Do not change philga7/informed-news or the other informedcrew sites.
 - **Production:** Promote to production only after QA PASSED and Phil's go. DNS, custom domains and Cloudflare Access change only on Phil's go.
 - **Work hours:** Weekday repo and Jira writes between 9 AM and 6 PM ET wait until after 6 PM unless Phil says now.
 

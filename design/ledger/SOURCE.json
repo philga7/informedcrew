@@ -1,0 +1,105 @@
+{
+  "upstream": {
+    "repo": "philga7/informed-news",
+    "commit": "932873970656b3eb60849b824c53ac7922d5bd7a",
+    "files": [
+      {
+        "path": "apps/web/static/shell/fonts/Geist-Variable.woff2",
+        "sha256": "3626eba547294501c8a4d662c7d9ea3b49734409a4c5a1ccf12fa86429b1687e"
+      },
+      {
+        "path": "apps/web/static/shell/fonts/GeistMono-Variable.woff2",
+        "sha256": "5d93ee62680bbec1abc5405c2658311f9396f6f9a821ef8551ec463887e600d4"
+      },
+      {
+        "path": "apps/web/static/shell/fonts/OFL.txt",
+        "sha256": "930853ee1daa68554d9e35c8a9175affb74f699fad9a5da6ee5ebe76379d9137"
+      },
+      {
+        "path": "apps/web/src/lib/fonts.css",
+        "sha256": "20c3254269c67a7aeef1736e0cb8f8bf6043e27d137b632cb11e9630a455eda9"
+      },
+      {
+        "path": "apps/web/src/routes/+layout.svelte",
+        "sha256": "4bdf57acdb13e674d5030b3fa3d3918fd9cf8ad122438011f43676374d55e484"
+      },
+      {
+        "path": "apps/web/src/lib/landing/LandingPage.svelte",
+        "sha256": "735eebb14cd37c504f2a3ffcf6dc79c9354b56040e9b0af5c07d4dffe575230b"
+      },
+      {
+        "path": "apps/web/src/lib/landing/ExampleStoryCard.svelte",
+        "sha256": "34f55fc5cdb8ac09f972673cccaec80aaa19189d17afbb77edf9e0b6b33996cd"
+      },
+      {
+        "path": "apps/web/src/lib/landing/SiteFooter.svelte",
+        "sha256": "e3fd1078a739175229a45d31c5f5ca10e03644e5a4e6d0c092eab5fb0f8b83b0"
+      },
+      {
+        "path": "apps/web/src/app.html",
+        "sha256": "4def28d191ddc962ee0dd07b0c5928130a587b1d6752ca548f8d07c605b9c566"
+      },
+      {
+        "path": "apps/web/src/lib/dashboard/entryLabels.ts",
+        "sha256": "44939e0f30bed779ea6718249ad0307295c7e5652f37cba02ae7a239f1ab1a12"
+      },
+      {
+        "path": "apps/web/src/lib/landing/HowItWorksPage.svelte",
+        "sha256": "f6a5ea4385dcad286bbb8a0558d39b574e3ccdc9648128ef9bc0c4818850e2f8"
+      },
+      {
+        "path": "apps/web/src/lib/shell/MaintenanceBanner.svelte",
+        "sha256": "94027afa1e725b7444e923debacec48857f1467994f60f365e3b67cd4421de92"
+      }
+    ]
+  },
+  "copiedOn": "2026-12-31",
+  "files": [
+    {
+      "path": "Geist-Variable.woff2",
+      "sha256": "3626eba547294501c8a4d662c7d9ea3b49734409a4c5a1ccf12fa86429b1687e",
+      "kind": "byte-for-byte copy",
+      "upstreamPaths": ["apps/web/static/shell/fonts/Geist-Variable.woff2"]
+    },
+    {
+      "path": "GeistMono-Variable.woff2",
+      "sha256": "5d93ee62680bbec1abc5405c2658311f9396f6f9a821ef8551ec463887e600d4",
+      "kind": "byte-for-byte copy",
+      "upstreamPaths": ["apps/web/static/shell/fonts/GeistMono-Variable.woff2"]
+    },
+    {
+      "path": "OFL.txt",
+      "sha256": "930853ee1daa68554d9e35c8a9175affb74f699fad9a5da6ee5ebe76379d9137",
+      "kind": "byte-for-byte copy",
+      "upstreamPaths": ["apps/web/static/shell/fonts/OFL.txt"]
+    },
+    {
+      "path": "tokens.css",
+      "sha256": "81fd77dadfaaddfeef2eede785c1053f934e043e1937a4924601f5a59ecac44a",
+      "kind": "values taken from the upstream files",
+      "upstreamPaths": [
+        "apps/web/src/lib/fonts.css",
+        "apps/web/src/routes/+layout.svelte",
+        "apps/web/src/lib/landing/LandingPage.svelte",
+        "apps/web/src/lib/landing/ExampleStoryCard.svelte",
+        "apps/web/src/lib/landing/SiteFooter.svelte"
+      ]
+    },
+    {
+      "path": "LEDGER.md",
+      "sha256": "e630e2ff94d40d62c094e7da2fd390cee3a0356d04810cecd5ba1cb09dd8748c",
+      "kind": "rules written from the upstream files",
+      "upstreamPaths": [
+        "apps/web/src/lib/fonts.css",
+        "apps/web/src/routes/+layout.svelte",
+        "apps/web/src/lib/landing/LandingPage.svelte",
+        "apps/web/src/lib/landing/ExampleStoryCard.svelte",
+        "apps/web/src/lib/landing/SiteFooter.svelte",
+        "apps/web/src/app.html",
+        "apps/web/src/lib/dashboard/entryLabels.ts",
+        "apps/web/src/lib/landing/HowItWorksPage.svelte",
+        "apps/web/src/lib/shell/MaintenanceBanner.svelte"
+      ]
+    }
+  ]
+}

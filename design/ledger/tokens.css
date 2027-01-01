@@ -1,0 +1,93 @@
+/* The Ledger: the informed-news design. LEDGER.md explains each token, and SOURCE.json records
+   the commit these values come from. Do not edit by hand; refresh the copy instead. */
+@font-face {
+  font-family: 'Geist';
+  src: url('./Geist-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('./GeistMono-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-bg: #0a0a0b;
+  --color-panel: #111113;
+  --color-panel-raised: #1d1d21;
+  --color-rule: #242428;
+  --color-control: #3f3f46;
+  --color-text: #ededed;
+  --color-text-secondary: #c4c4ca;
+  --color-muted: #8b8b93;
+  --color-accent: #8fb3ff;
+  --color-green: #3fcf8e;
+  --color-green-border: #2b6b50;
+  --color-amber: #e5a53d;
+  --color-amber-border: #6b5228;
+  --color-red: #f87171;
+  --color-red-border: #6b2e2e;
+  --color-inset: #0d0d0f;
+  --color-inset-border: #2e2e33;
+  --color-inset-text: #a6a6ad;
+
+  --radius-chip: 4px;
+  --radius-control: 6px;
+  --radius-inset: 8px;
+  --radius-panel: 10px;
+
+  --border-line: 1px solid;
+
+  --text-chip: 10px;
+  --text-label: 11px;
+  --text-small: 12px;
+  --text-control: 13px;
+  --text-panel: 14px;
+  --text-body: 15px;
+  --text-lede: 17px;
+  --text-title: 19px;
+  --text-heading: 38px;
+  --text-heading-narrow: 28px;
+
+  --leading-body: 1.5;
+  --leading-title: 1.3;
+  --leading-heading: 1.12;
+  --leading-heading-narrow: 1.15;
+
+  --tracking-heading: -0.01em;
+  --tracking-chip: 0.04em;
+  --tracking-tag: 0.06em;
+  --tracking-label: 0.09em;
+
+  --size-page: 1168px;
+  --size-tap: 44px;
+  --size-tap-compact: 32px;
+
+  --space-page: 1rem 1.5rem 2rem;
+  --space-page-narrow: 0.75rem 1rem 1.5rem;
+  --space-section: 1.75rem;
+  --space-section-narrow: 1.1rem;
+  --space-column: 32px;
+  --space-stack: 1rem;
+  --space-header: 0.6rem 1.25rem;
+  --space-panel: 12px 14px;
+  --space-panel-gap: 14px;
+  --space-inset: 10px 12px;
+  --space-row: 10px;
+  --space-heading: 8px;
+  --space-control: 0 14px;
+  --space-control-gap: 10px;
+  --space-chip: 1px 5px;
+  --space-chip-gap: 8px;
+  --space-footer: 0.75rem 1.5rem 1.5rem;
+  --space-footer-narrow: 0.5rem 0.9rem 1.5rem;
+  --space-footer-gap: 0.5rem 1.25rem;
+}
