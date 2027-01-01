@@ -8,7 +8,7 @@ informedcrew.com is the front door for the Sandiebeach LLC products. A visitor s
 - A pricing page that shows what informed-news has decided.
 - A signup page. Until shared accounts exist, it is plain copy that links to news.informedcrew.com.
 
-None of these pages is built yet. The [roadmap](ROADMAP.md) has the order. The site is meant to look like Informed News, whose design it will follow through a pinned copy.
+None of these pages is built yet. The [roadmap](ROADMAP.md) has the order. Today the site is one placeholder page that links to both products. It looks like Informed News: the site has a pinned copy of that design, the [Ledger](../design/ledger/LEDGER.md), and its styles use nothing else.
 
 ## What it does not do
 

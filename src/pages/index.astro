@@ -15,3 +15,46 @@ import Base from '../layouts/Base.astro';
     </ul>
   </main>
 </Base>
+
+<style>
+  main {
+    box-sizing: border-box;
+    max-width: var(--size-page);
+    margin: 0 auto;
+    padding: var(--space-page);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-section);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: var(--space-panel-gap);
+  }
+
+  li {
+    background: var(--color-panel);
+    border: var(--border-line) var(--color-rule);
+    border-radius: var(--radius-panel);
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: var(--size-tap);
+    padding: var(--space-panel);
+    font-family: var(--font-mono);
+    font-size: var(--text-control);
+  }
+
+  @media (max-width: 39.99rem) {
+    main {
+      padding: var(--space-page-narrow);
+      gap: var(--space-section-narrow);
+    }
+  }
+</style>

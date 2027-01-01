@@ -50,7 +50,8 @@ State `ticket → approach → one-line reason`. An `Approach:` line in the tick
 1. Write the failing test first. Run it, and keep the failing output for the PR body.
 2. Implement until it passes.
 3. Run `npm run lint`, `npm test` and `npm run build`.
-4. Keep `.cursor/environment.json` lean and safe to run twice: one lockfile install and the commit template, with no services or secrets.
+4. informed-news owns the Ledger. Never edit philga7/informed-news; propose Ledger changes to its owner through Phil. A refresh is a normal ticket and PR. A PR that changes `design/ledger/` without a matching `SOURCE.json` update from a newer informed-news commit is BLOCKED until Phil decides. Every UI change follows `design/ledger/tokens.css`, `design/ledger/LEDGER.md` and `design/ledger/SOURCE.json`, and includes a side-by-side check against news.informedcrew.com at 390 and 1280 px wide. Put the screenshots in the PR body.
+5. Keep `.cursor/environment.json` lean and safe to run twice: one lockfile install and the commit template, with no services or secrets.
 
 ## 5. Update the docs in the same PR
 
