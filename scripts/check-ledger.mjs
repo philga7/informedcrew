@@ -1,18 +1,25 @@
 // Checks the Ledger copy in design/ledger/ against SOURCE.json, and that the site's styles use
-// only its tokens. With --dist it checks the built site instead. --root names another repo folder.
+// only its tokens and the site's own colors in design/site/tokens.css. With --dist it checks the built site instead. --root names another repo folder.
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, extname, join, relative, sep } from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { astroProblems, cssProblems, htmlProblems, readTokens } from './ledger-styles.mjs';
+import {
+  astroProblems,
+  cssProblems,
+  htmlProblems,
+  readSiteTokens,
+  readTokens,
+} from './ledger-styles.mjs';
 
 const { values: options } = parseArgs({
   options: { root: { type: 'string' }, dist: { type: 'boolean', default: false } },
 });
 const root = options.root ?? fileURLToPath(new URL('..', import.meta.url));
 const ledger = join(root, 'design/ledger');
+const siteTokens = join(root, 'design/site/tokens.css');
 
 const FONT_FILE = /\.(woff2?|ttf|otf|ttc|eot)$/i;
 // Files that can hold styles this check has no reader for.
@@ -121,10 +128,17 @@ async function buildProblems(tokens) {
 const problems = integrityProblems();
 if (problems.length === 0) {
   const tokens = readTokens(readFileSync(join(ledger, 'tokens.css'), 'utf8'));
+  if (existsSync(siteTokens)) {
+    const site = readSiteTokens(readFileSync(siteTokens, 'utf8'), tokens);
+    problems.push(...site.problems.map((problem) => `${name(siteTokens)}: ${problem}`));
+    for (const [token, value] of site.tokens) tokens.tokens.set(token, value);
+  }
   problems.push(...(await (options.dist ? buildProblems(tokens) : sourceProblems(tokens))));
 }
 if (problems.length > 0) {
-  console.error('Ledger check failed. The rules are in design/ledger/LEDGER.md.');
+  console.error(
+    'Ledger check failed. The rules are in design/ledger/LEDGER.md and design/site/SITE.md.',
+  );
   for (const problem of problems) console.error(`- ${problem}`);
   process.exit(1);
 }

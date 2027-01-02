@@ -16,19 +16,19 @@ npm run dev
 
 ## Commands
 
-| Command          | What it does                                                                                   |
-| ---------------- | ---------------------------------------------------------------------------------------------- |
-| `npm run lint`   | Runs ESLint, checks formatting with Prettier, then checks the Ledger copy and site styles      |
-| `npm run format` | Fixes formatting                                                                               |
-| `npm test`       | Runs the tests in `tests/`                                                                     |
-| `npm run build`  | Builds to `dist/`, then checks that it loads nothing from other hosts and uses only the Ledger |
+| Command          | What it does                                                                                          |
+| ---------------- | ----------------------------------------------------------------------------------------------------- |
+| `npm run lint`   | Runs ESLint, checks formatting with Prettier, then checks the Ledger copy and site styles             |
+| `npm run format` | Fixes formatting                                                                                      |
+| `npm test`       | Runs the tests in `tests/`                                                                            |
+| `npm run build`  | Builds to `dist/`, then checks that it loads nothing from other hosts and uses only the design tokens |
 
 CI runs lint, test and build on every pull request and every push to `main`.
 
-Three checks keep the site on the informed-news design, the [Ledger](design/ledger/LEDGER.md):
+Three checks keep the site on the informed-news design, the [Ledger](design/ledger/LEDGER.md), plus [its own colors](design/site/SITE.md):
 
 - **Copy:** every file in `design/ledger/` matches its hash in `SOURCE.json`, and no other file is there. Runs in lint and build.
-- **Styles:** colors, fonts and corner radii in `src/`, `public/` and the built site come from Ledger tokens, and the only fonts are the two Geist files. Lint checks the source and build checks the output. It reads CSS, Astro, HTML and SVG, not values that a script sets in the browser.
+- **Styles:** colors, fonts and corner radii in `src/`, `public/` and the built site come from Ledger tokens or, for colors only, `design/site/tokens.css`, and the only fonts are the two Geist files. Lint checks the source and build checks the output. It reads CSS, Astro, HTML and SVG, not values that a script sets in the browser.
 - **Ledger change:** a pull request that changes `design/ledger/` must take it from a newer commit on informed-news `main`. Runs as its own CI job, behind the same **CI** check.
 
 ## Release flow
@@ -44,10 +44,11 @@ Releases commit nothing back to `main`, so there is no `CHANGELOG.md` and the ve
 
 | Path              | What it holds                                                                           |
 | ----------------- | --------------------------------------------------------------------------------------- |
-| `src/`            | Pages and layouts                                                                       |
+| `src/`            | Pages, layouts and components                                                           |
 | `design/ledger/`  | The pinned copy of the informed-news design, its fonts and its source record            |
+| `design/site/`    | This site's own colors, and where it departs from the Ledger                            |
 | `scripts/`        | The PR title, build output and Ledger checks                                            |
-| `tests/`          | Tests for the scaffold, workflows, release config and every check                       |
+| `tests/`          | Tests for the scaffold, workflows, release config, home page and every check            |
 | `tools/`          | A stand-in that keeps the npm publishing plugin out                                     |
 | `docs/`           | [Vision](docs/VISION.md), [roadmap](docs/ROADMAP.md) and [decisions](docs/DECISIONS.md) |
 | `.github/`        | CI, PR title and Release workflows, and weekly Dependabot updates                       |
