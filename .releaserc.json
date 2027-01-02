@@ -11,7 +11,11 @@
     ["@semantic-release/release-notes-generator", { "preset": "conventionalcommits" }],
     [
       "@semantic-release/github",
-      { "successCommentCondition": false, "failCommentCondition": false }
+      {
+        "assets": [{ "path": "release/site.tar.gz" }, { "path": "release/site.tar.gz.sha256" }],
+        "successCommentCondition": false,
+        "failCommentCondition": false
+      }
     ]
   ]
 }

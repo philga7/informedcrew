@@ -4,6 +4,10 @@ node_modules/
 # Build output
 dist/
 .astro/
+.cloudflare/
+.cloudflare-test-*/
+/release/
+/site/
 
 # Environment files and secrets
 .env

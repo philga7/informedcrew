@@ -29,6 +29,7 @@ jobs:
       github.event.workflow_run.head_branch == 'main'
     permissions:
       contents: write
+      actions: read
     steps:
       - name: Checkout the commit CI tested
         uses: actions/checkout@v7
@@ -44,6 +45,15 @@ jobs:
 
       - name: Install from the lockfile
         run: npm ci
+
+      # The files CI built and tested. semantic-release attaches them to the GitHub Release.
+      - name: Get the files from the CI run
+        uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: release
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
 
       - name: Release
         env:

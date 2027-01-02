@@ -5,3 +5,6 @@ COPYRIGHT.md
 package-lock.json
 dist/
 .astro/
+.cloudflare/
+/release/
+/site/
