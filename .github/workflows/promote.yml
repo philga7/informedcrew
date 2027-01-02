@@ -1,0 +1,113 @@
+name: Promote to production
+
+# Puts a release on informedcrew.com. Run it only after QA PASSED for that release: Grok Bot runs
+# it then. It deploys the files attached to the release, which are the ones QA tested, and never
+# builds. It refuses unless QA is serving that release right now.
+#
+#   gh workflow run promote.yml -f tag=vX.Y.Z
+#
+# rollback puts back a release that was on production before, without the QA check.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release to promote (vX.Y.Z). QA must be serving it.
+        required: true
+        type: string
+      rollback:
+        description: Go back to a release that was on production before, skipping the QA check
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  promote:
+    name: Promote to production
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://informedcrew.com
+    env:
+      TAG: ${{ inputs.tag }}
+      ROLLBACK: ${{ inputs.rollback }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      CF_SEND_TELEMETRY: 'false'
+    steps:
+      - name: Check this runs from main
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::error::Run this workflow from main, not $GITHUB_REF"
+            exit 1
+          fi
+
+      - name: Checkout main with its tags
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Find the release's commit
+        run: |
+          commit="$(node scripts/tag-commit.mjs "$TAG")"
+          echo "COMMIT=$commit" >> "$GITHUB_ENV"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install from the lockfile
+        run: npm ci
+
+      - name: Get the files from the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$TAG" --dir release --pattern 'site.tar.gz*'
+
+      - name: Check the files
+        run: node scripts/site-files.mjs unpack release site "$COMMIT"
+
+      - name: Check the address is ours
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: node scripts/deploy-guard.mjs domain production
+
+      - name: Check QA is serving this release
+        if: inputs.rollback != true
+        env:
+          QA_ACCESS_CLIENT_ID: ${{ secrets.QA_ACCESS_CLIENT_ID }}
+          QA_ACCESS_CLIENT_SECRET: ${{ secrets.QA_ACCESS_CLIENT_SECRET }}
+        run: node scripts/deploy-guard.mjs promotable
+
+      - name: Check this release was on production before
+        if: inputs.rollback == true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: node scripts/deploy-guard.mjs rollback
+
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --no-install cf deploy site --mode production --tag "$TAG" --message "$COMMIT"
+
+      - name: Check production serves this release
+        run: node scripts/deploy-guard.mjs wait production
+
+      - name: Summarize
+        run: |
+          {
+            if [ "$ROLLBACK" = "true" ]; then
+              echo "**Rollback:** the QA check was skipped."
+              echo
+            fi
+            echo "Production serves $TAG (\`$COMMIT\`) at https://informedcrew.com"
+            echo
+            echo "Files: sha256 \`$(cut -d' ' -f1 release/site.tar.gz.sha256)\`"
+          } >> "$GITHUB_STEP_SUMMARY"

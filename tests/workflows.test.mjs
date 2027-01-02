@@ -36,7 +36,13 @@ describe('CI workflow', () => {
 
   it('installs from the lockfile, then lints, tests and builds with nothing skippable', () => {
     const { checks } = workflow('ci').jobs;
-    assert.deepEqual(runs(checks), ['npm ci', 'npm run lint', 'npm test', 'npm run build']);
+    assert.deepEqual(runs(checks), [
+      'npm ci',
+      'npm run lint',
+      'npm test',
+      'npm run build',
+      'node scripts/site-files.mjs pack dist release "$(git rev-parse HEAD)"',
+    ]);
     assert.equal(checks.if, undefined);
     for (const step of [checks, ...checks.steps]) {
       assert.equal(step['continue-on-error'], undefined);

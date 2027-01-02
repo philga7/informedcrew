@@ -26,6 +26,7 @@
     "@semantic-release/npm": "file:tools/no-npm-publish",
     "@semantic-release/release-notes-generator": "15.0.1",
     "astro": "7.5.8",
+    "cf": "1.4.0",
     "conventional-changelog-conventionalcommits": "10.4.3",
     "css-tree": "3.2.1",
     "eslint": "10.17.0",
@@ -42,6 +43,9 @@
     "svgo": {
       "css-select": "7.0.0",
       "css-what": "8.1.0"
+    },
+    "miniflare": {
+      "ws": "8.23.4"
     }
   }
 }

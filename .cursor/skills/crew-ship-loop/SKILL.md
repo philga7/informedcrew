@@ -75,4 +75,4 @@ State `ticket → approach → one-line reason`. An `Approach:` line in the tick
 3. Squash-merge with the PR title passed as the subject, because GitHub otherwise uses the commit's own subject when a PR has one commit: `gh pr merge <n> --squash --delete-branch --subject "<PR title> (#<n>)"`.
 4. Move the ticket to Done.
 
-A merge can cut a version, but it never means production. Production promotion needs QA PASSED and Phil's go for that version.
+A merge deploys to QA and can cut a version. It never goes straight to production. When QA passes for a release, Grok Bot promotes it without another approval, so a merge Phil asks for can reach production. Any failed check stops it and goes to Phil. The steps are in [docs/RUNBOOK.md](../../../docs/RUNBOOK.md).

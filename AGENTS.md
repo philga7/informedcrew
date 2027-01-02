@@ -13,7 +13,7 @@ informedcrew.com is the Sandiebeach LLC umbrella site. It links to [Informed New
 - **Secrets:** No secrets, tokens or personal data in the repo. Secrets live only in GitHub Actions secrets and variables.
 - **Ledger:** informed-news owns the Ledger. Never edit philga7/informed-news; propose Ledger changes to its owner through Phil. A refresh is a normal ticket and PR. A PR that changes `design/ledger/` without a matching `SOURCE.json` update from a newer informed-news commit is BLOCKED until Phil decides. Every UI change follows `design/ledger/tokens.css`, `design/ledger/LEDGER.md` and `design/ledger/SOURCE.json`, plus this site's own `design/site/tokens.css` and `design/site/SITE.md`, and includes a side-by-side check against news.informedcrew.com at 390 and 1280 px wide.
 - **Boundaries:** Do not change philga7/informed-news or the other informedcrew sites.
-- **Production:** Promote to production only after QA PASSED and Phil's go. DNS, custom domains and Cloudflare Access change only on Phil's go.
+- **Production:** Promote a release to production only after QA PASSED for it, and only with the promote workflow. Grok Bot runs it when every QA check passes. Any failed check stops the release and goes to Phil. DNS, custom domains and Cloudflare Access change only on Phil's go, except that the deploy workflows connect qa.informedcrew.com and informedcrew.com.
 - **Work hours:** Weekday repo and Jira writes between 9 AM and 6 PM ET wait until after 6 PM unless Phil says now.
 
 ## How work ships
@@ -26,4 +26,4 @@ informedcrew.com is the Sandiebeach LLC umbrella site. It links to [Informed New
 
 ## Stack
 
-npm, Node 26, Astro with static output in `dist/`, ESLint and Prettier. Every dependency is pinned to an exact version. Why: [scaffold tooling](docs/decisions/2026-12-31-scaffold-tooling.md).
+npm, Node 26, Astro with static output in `dist/`, ESLint and Prettier. Cloudflare's `cf` CLI deploys it ([runbook](docs/RUNBOOK.md)). Every dependency is pinned to an exact version. Why: [scaffold tooling](docs/decisions/2026-12-31-scaffold-tooling.md).

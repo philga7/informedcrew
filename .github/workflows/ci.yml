@@ -45,6 +45,18 @@ jobs:
       - name: Build and check the output
         run: npm run build
 
+      # Deploy QA takes these files, and a release attaches them. Nothing is built again.
+      - name: Pack the built site
+        run: node scripts/site-files.mjs pack dist release "$(git rev-parse HEAD)"
+
+      - name: Keep the built site
+        uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: release/
+          if-no-files-found: error
+          retention-days: 90
+
   # Blocks a change to design/ledger/ that does not come from a newer informed-news commit.
   # A pull request is checked out as its merge commit, so the first parent is the base branch.
   ledger:

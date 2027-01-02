@@ -3,7 +3,7 @@ import astro from 'eslint-plugin-astro';
 import globals from 'globals';
 
 export default [
-  { ignores: ['dist/', '.astro/'] },
+  { ignores: ['dist/', '.astro/', '.cloudflare/', 'site/'] },
   js.configs.recommended,
   ...astro.configs.recommended,
   {

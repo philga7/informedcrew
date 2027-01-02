@@ -8,7 +8,7 @@ informedcrew.com is the front door for the Sandiebeach LLC products. A visitor s
 - A pricing page that shows what informed-news has decided.
 - A signup page. Until shared accounts exist, it is plain copy that links to news.informedcrew.com.
 
-The landing page is built. It shows each product as a rollout, by how many dots are lit, and ends with Philip Clapper's profile. The other two are not built yet, and the [roadmap](ROADMAP.md) has the order. The site starts from the Informed News design, a pinned copy called the [Ledger](../design/ledger/LEDGER.md), and adds a few [colors of its own](../design/site/SITE.md).
+The landing page is built. It shows each product as a rollout, by how many dots are lit, and ends with Philip Clapper's profile. The other two are not built yet, and the [roadmap](ROADMAP.md) has the order. The site starts from the Informed News design, a pinned copy called the [Ledger](../design/ledger/LEDGER.md), and adds a few [colors of its own](../design/site/SITE.md). Every merge goes to a private QA site, and a release reaches informedcrew.com after it passes QA ([runbook](RUNBOOK.md)).
 
 ## What it does not do
 
